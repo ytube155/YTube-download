@@ -422,18 +422,44 @@ function showFacebookPreview(link) {
   "&show_text=false&width=400&t=0";
   box.style.display = "block";
 }
-  function showInstagramPreview(link) {
+ function showInstagramPreview(link) {
   const box = document.getElementById("instagramPreview");
-  const frame = document.getElementById("instagramFrame");
+  const embed = document.getElementById("instagramEmbed");
 
-  const cleanLink = link.split("?")[0]
-    .replace("https://instagram.com", "https://www.instagram.com")
-    .replace(/\/?$/, "/");
+  const match = link.match(/instagram\.com\/(?:reels?|p|tv)\/([^/?]+)/i);
 
-  frame.src = cleanLink.replace("/reels/", "/reel/") + "embed/";
+  if (!match) {
+    box.style.display = "none";
+    return;
+  }
+
+  const canonical = "https://www.instagram.com/reel/" + match[1] + "/";
+
+  embed.innerHTML = `
+    <blockquote class="instagram-media"
+      data-instgrm-permalink="${canonical}"
+      data-instgrm-version="14"
+      style="width:100%; margin:auto;">
+      <a href="${canonical}">View this Reel on Instagram</a>
+    </blockquote>
+  `;
+
   box.style.display = "block";
+
+  if (window.instgrm && window.instgrm.Embeds) {
+    window.instgrm.Embeds.process();
+  } else {
+    const script = document.createElement("script");
+    script.src = "https://www.instagram.com/embed.js";
+    script.async = true;
+    script.onload = function () {
+      window.instgrm.Embeds.process();
+    };
+    document.body.appendChild(script);
+  }
 }
-}
+
+  
 function checkLink() {
   let link = document.getElementById('url').value.trim();
   let message = document.getElementById('message');
