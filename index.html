@@ -507,11 +507,11 @@ if (valid && platform === "YouTube") {
   document.getElementById("facebookPreview").style.display = "none";
   document.getElementById("facebookFrame").src = "";
 }
-    if (valid && platform === "Instagram") {
+   if (valid && platform === "Instagram") {
   showInstagramPreview(link);
 } else {
   document.getElementById("instagramPreview").style.display = "none";
-  document.getElementById("instagramFrame").src = "";
+  document.getElementById("instagramEmbed").innerHTML = "";
 }
   } catch (e) {
     message.innerText = "Invalid video URL!";
