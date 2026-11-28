@@ -413,13 +413,14 @@ function showFacebookPreview(link) {
   const frame = document.getElementById("facebookFrame");
 
   const embedUrl =
-    "https://www.facebook.com/plugins/video.php?href=" +
+    "https://www.facebook.com/plugins/video.php?height=476&href=" +
     encodeURIComponent(link) +
-    "&show_text=false&width=400";
+    "&show_text=false&width=400&t=0";
 
   frame.src = embedUrl;
   box.style.display = "block";
 }
+
 
  function showInstagramPreview(link) {
   const box = document.getElementById("instagramPreview");
