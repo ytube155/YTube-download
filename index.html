@@ -455,6 +455,12 @@ if (valid && platform === "YouTube") {
 } else {
   document.getElementById("youtubeInfo").style.display = "none";
 }
+    if (valid && platform === "Facebook") {
+  showFacebookPreview(link);
+} else {
+  document.getElementById("facebookPreview").style.display = "none";
+  document.getElementById("facebookFrame").src = "";
+}
   } catch (e) {
     message.innerText = "Invalid video URL!";
   }
