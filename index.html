@@ -420,7 +420,7 @@ function showFacebookPreview(link) {
   frame.src = embedUrl;
   box.style.display = "block";
 }
-}
+
  function showInstagramPreview(link) {
   const box = document.getElementById("instagramPreview");
   const embed = document.getElementById("instagramEmbed");
@@ -547,7 +547,7 @@ function downloadVideo() {
     alert("Please select an MP4 video first!");
     return;
   }
-mj
+
   if (file.type !== "video/mp4") {
     alert("Please select an MP4 video!");
     return;
