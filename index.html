@@ -432,10 +432,13 @@ function showFacebookPreview(link) {
   const box = document.getElementById("instagramPreview");
   const frame = document.getElementById("instagramFrame");
 
-  const cleanLink = link.split("?")[0].replace(/\/?$/, "/");
+  const cleanLink = link.split("?")[0]
+    .replace("https://instagram.com", "https://www.instagram.com")
+    .replace(/\/?$/, "/");
 
   frame.src = cleanLink + "embed/";
   box.style.display = "block";
+}
 }
 function checkLink() {
   let link = document.getElementById('url').value.trim();
