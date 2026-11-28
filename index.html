@@ -408,12 +408,14 @@ function showFacebookPreview(link) {
   const box = document.getElementById("facebookPreview");
   const frame = document.getElementById("facebookFrame");
 
-  box.style.display = "block";
-  frame.src =
+  const embedUrl =
     "https://www.facebook.com/plugins/video.php?href=" +
     encodeURIComponent(link) +
-    "&show_text=false";
-}  
+    "&show_text=false&width=267";
+
+  frame.src = embedUrl;
+  box.style.display = "block";
+}
 function checkLink() {
   let link = document.getElementById('url').value.trim();
   let message = document.getElementById('message');
