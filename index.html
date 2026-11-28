@@ -415,11 +415,9 @@ function showFacebookPreview(link) {
   const embedUrl =
     "https://www.facebook.com/plugins/video.php?href=" +
     encodeURIComponent(link) +
-    "&show_text=false&width=267";
+    "&show_text=false&width=400";
 
-  frame.src = "https://www.facebook.com/plugins/video.php?height=476&href=" +
-  encodeURIComponent("https://www.facebook.com/reel/2656560804788957/") +
-  "&show_text=false&width=400&t=0";
+  frame.src = embedUrl;
   box.style.display = "block";
 }
  function showInstagramPreview(link) {
