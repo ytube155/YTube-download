@@ -436,7 +436,7 @@ function showFacebookPreview(link) {
     .replace("https://instagram.com", "https://www.instagram.com")
     .replace(/\/?$/, "/");
 
-  frame.src = cleanLink + "embed/";
+  frame.src = cleanLink.replace("/reels/", "/reel/") + "embed/";
   box.style.display = "block";
 }
 }
