@@ -408,18 +408,38 @@ async function showYouTubeInfo(link) {
     console.log("YouTube info error:", error);
   }
 }
-function showFacebookPreview(link) {
+
+async function showFacebookPreview(link) {
   const box = document.getElementById("facebookPreview");
   const frame = document.getElementById("facebookFrame");
 
-  const embedUrl =
-    "https://www.facebook.com/plugins/video.php?height=476&href=" +
-    encodeURIComponent(link) +
-    "&show_text=false&width=400&t=0";
-
-  frame.src = embedUrl;
   box.style.display = "block";
+  frame.src = "";
+
+  try {
+    const response = await fetch(
+      "/api/facebook-resolve?url=" + encodeURIComponent(link)
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.resolvedUrl) {
+      throw new Error("Facebook link could not be resolved");
+    }
+
+    const embedUrl =
+      "https://www.facebook.com/plugins/video.php?height=476&href=" +
+      encodeURIComponent(data.resolvedUrl) +
+      "&show_text=false&width=400&t=0";
+
+    frame.src = embedUrl;
+  } catch (error) {
+    box.style.display = "none";
+    document.getElementById("message").innerText =
+      "Facebook preview unavailable. Please try the Reel link.";
+  }
 }
+
 
 
  function showInstagramPreview(link) {
