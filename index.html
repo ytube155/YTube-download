@@ -405,8 +405,35 @@ function choose(name, button) {
     name + " selected";
 }
 async function showYouTubeInfo(link) {
+  async function showYouTubeInfo(link) {
   const box = document.getElementById("youtubeInfo");
-  box.style.display = "none";
+  const player = document.getElementById("youtubePlayer");
+
+  let videoId = "";
+
+  try {
+    const url = new URL(link);
+
+    if (url.hostname.includes("youtu.be")) {
+      videoId = url.pathname.split("/")[1];
+    } else {
+      videoId = url.searchParams.get("v") ||
+        url.pathname.match(/\/(?:shorts|embed)\/([^/?]+)/)?.[1] || "";
+    }
+  } catch (error) {
+    return;
+  }
+
+  if (!videoId) {
+    document.getElementById("message").innerText =
+      "YouTube video ID not found.";
+    return;
+  }
+
+  player.src =
+    "https://www.youtube-nocookie.com/embed/" + videoId;
+
+  box.style.display = "block";
 
   try {
     const response = await fetch(
@@ -415,18 +442,15 @@ async function showYouTubeInfo(link) {
 
     const data = await response.json();
 
-    if (!data.success) return;
-
-    document.getElementById("youtubeThumbnail").src = data.thumbnail;
-    document.getElementById("youtubeTitle").textContent = data.title;
-    document.getElementById("youtubeAuthor").textContent = data.author;
-
-    box.style.display = "block";
+    if (data.success) {
+      document.getElementById("youtubeThumbnail").src = data.thumbnail;
+      document.getElementById("youtubeTitle").textContent = data.title;
+      document.getElementById("youtubeAuthor").textContent = data.author;
+    }
   } catch (error) {
     console.log("YouTube info error:", error);
   }
 }
-
 async function showFacebookPreview(link) {
   const box = document.getElementById("facebookPreview");
   const frame = document.getElementById("facebookFrame");
